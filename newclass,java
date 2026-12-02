@@ -1,0 +1,29 @@
+import javax.swing.*;
+import java.awt.*;
+
+public class newclass {
+    public static void main(String[] args) {
+        JFrame myframe = new JFrame("My Java AWT GUI");
+        myframe.setSize(600, 400);
+        myframe.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        myframe.setLayout(new BoxLayout(myframe.getContentPane(), BoxLayout.Y_AXIS));
+
+        JLabel title = new JLabel("Welcome");
+        title.setFont(new Font("Arial", Font.BOLD, 40));
+        JLabel nameLabel = new JLabel("Name:");
+        JTextField nameField = new JTextField(15);
+        nameField.setMaximumSize(new Dimension(200, 30));
+        JButton mybtn = new JButton("Welcome");
+        JButton exit = new JButton("Exit");
+
+        mybtn.addActionListener(e ->
+            JOptionPane.showMessageDialog(myframe, "Welcome " + nameField.getText()));
+        exit.addActionListener(e -> System.exit(0));
+
+        for (JComponent c : new JComponent[]{title, nameLabel, nameField, mybtn, exit}) {
+            c.setAlignmentX(Component.LEFT_ALIGNMENT);
+            myframe.add(c);
+        }
+        myframe.setVisible(true);
+    }
+}
